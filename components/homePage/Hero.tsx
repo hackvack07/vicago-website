@@ -124,7 +124,11 @@ export default function Hero() {
                   </p>
                 </div>
 
-                <Button title="Explore more" link="#about" />
+                <Button
+                  target="_blank"
+                  title="Enter Marketplace"
+                  link="https://trade.vicago.org"
+                />
               </div>
             </div>
           </div>

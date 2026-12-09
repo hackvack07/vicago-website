@@ -102,7 +102,7 @@ const Navbar = () => {
               rel="noopener noreferrer"
               className="hidden md:inline-block rounded-full border border-vgbrown bg-vgbrown px-4 py-2 text-sm font-semibold text-white transition-all duration-300 hover:bg-transparent hover:text-vgbrown"
             >
-              Start trading
+              Explore marketplace
             </a>
 
             <a
@@ -234,7 +234,7 @@ const Navbar = () => {
               color: "#ffffff",
             }}
           >
-            Start trading
+            Explore marketplace
           </a>
 
           {/* Secondary button */}
