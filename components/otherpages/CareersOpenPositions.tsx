@@ -18,10 +18,11 @@ const CareersOpenPositions = () => {
               No open positions at the moment.
             </p>
             <p className="text-lg text-gray-500 max-w-2xl text-center mt-4">
-              Please check back later or drop your resume with us.
+              Please check back later
+              {/* or drop your resume with us. */}
             </p>
           </div>
-          <Button title="Drop Your Resume" link="www.google.com" />
+          {/* <Button title="Drop Your Resume" link="www.google.com" /> */}
         </div>
       </div>
       <CeoSpeech />
