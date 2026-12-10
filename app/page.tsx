@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 
 import JsonLd, { organizationSchema } from "@/components/JsonLd";
 import Navbar from "@/components/Navbar";
+import Certification from "@/components/homePage/Certifications";
 
 export default function App() {
   return (
@@ -32,8 +33,9 @@ export default function App() {
         <About />
         <Mission />
         <Values />
+        <Certification />
         <StackingCardsSection />
-        <TestimonialCarousel />
+        {/* <TestimonialCarousel />  */}
         <Story />
         <Footer />
       </main>
