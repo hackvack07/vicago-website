@@ -15,43 +15,39 @@ export default function Values() {
     const isMobile = window.innerWidth < 768;
 
     const ctx = gsap.context(() => {
-      // Text + cards animate in on scroll (no pin on mobile)
-      gsap.from(".values-text", {
-        opacity: 0,
-        y: 40,
-        duration: 1,
-        ease: "power3.out",
+      const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: valueRef.current,
-          start: "top 80%",
-          toggleActions: "play none none none",
+          start: isMobile ? "top 80%" : "top top",
+          ...(isMobile
+            ? { toggleActions: "play none none none" as const }
+            : {
+                end: `+=${window.innerHeight * 0.5}`,
+                pin: true,
+                scrub: 1,
+              }),
         },
       });
 
-      gsap.from(".blur-card", {
-        opacity: 0,
-        y: 60,
-        scale: 0.96,
-        duration: 0.7,
-        stagger: 0.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: valueRef.current,
-          start: "top 70%",
-          toggleActions: "play none none none",
-        },
-      });
-
-      // Only pin on desktop, with scrub so scroll progress drives the pin
-      if (!isMobile) {
-        ScrollTrigger.create({
-          trigger: valueRef.current,
-          start: "top top",
-          end: `+=${window.innerHeight * 0.5}`,
-          pin: true,
-          scrub: 1,
-        });
-      }
+      timeline
+        .from(".values-text", {
+          opacity: 0,
+          y: 40,
+          duration: 1,
+          ease: "power3.out",
+        })
+        .from(
+          ".blur-card",
+          {
+            opacity: 0,
+            y: 60,
+            scale: 0.96,
+            duration: 0.7,
+            stagger: 0.15,
+            ease: "power3.out",
+          },
+          "-=0.4",
+        );
     }, valueRef);
 
     return () => ctx.revert();
@@ -65,7 +61,7 @@ export default function Values() {
       >
         {/* Background image */}
         <Image
-          src="/images/about-main.jpg"
+          src="/hero-bg.jpg"
           alt="Values background"
           fill
           className="object-cover w-auto h-auto"

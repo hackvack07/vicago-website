@@ -43,8 +43,6 @@ export default function StackingCardsSection() {
         }
       });
 
-      const isMobile = window.innerWidth < 768;
-
       // 🔹 Timeline for scroll animation
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -52,7 +50,7 @@ export default function StackingCardsSection() {
           start: "top top",
           end: `+=${DATA.length * window.innerHeight}`,
           scrub: true,
-          pin: !isMobile,
+          pin: true,
         },
       });
 
